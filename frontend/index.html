@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderPlan AI - Intelligent Travel Itinerary & Budget Planner</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <i class="fa-solid fa-compass brand-logo"></i>
+            <h1>WanderPlan <span class="badge-ai">AI Engine</span></h1>
+        </div>
+        <div class="user-action">
+            <span class="active-badge"><i class="fa-solid fa-earth-americas"></i> Map Tiles Loaded</span>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <!-- Left Sidebar: Settings and Timeline -->
+        <div class="sidebar-layout">
+            <!-- Planning Form Panel -->
+            <div class="panel glass form-panel">
+                <h2>Plan Your Adventure</h2>
+                <form id="planning-form">
+                    <!-- Target Destination -->
+                    <div class="input-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" required placeholder="e.g. Paris, Tokyo, London, Rome..." list="dest-suggestions">
+                        <datalist id="dest-suggestions">
+                            <option value="Paris">
+                            <option value="Tokyo">
+                            <option value="New York">
+                            <option value="London">
+                            <option value="Rome">
+                        </datalist>
+                    </div>
+
+                    <!-- Days & Style Row -->
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="days">Duration (Days)</label>
+                            <div class="slider-wrapper">
+                                <input type="range" id="days" name="days" min="1" max="5" value="3">
+                                <span id="days-val">3 days</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="style">Travel Style</label>
+                            <select id="style">
+                                <option value="cultural">Cultural & Historic</option>
+                                <option value="adventure">Adventure & Outdoor</option>
+                                <option value="relaxing">Relaxing & Leisure</option>
+                                <option value="foodie">Food & Culinary</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Budget Limit -->
+                    <div class="input-group">
+                        <label for="budget">Total Budget Allocation ($)</label>
+                        <input type="number" id="budget" value="1200" min="100" required>
+                    </div>
+
+                    <button type="submit" class="primary-btn btn-full">
+                        <i class="fa-solid fa-map-location-dot"></i> Generate AI Itinerary
+                    </button>
+                </form>
+            </div>
+
+            <!-- Itinerary Display Panel -->
+            <div class="panel glass itinerary-panel">
+                <div class="itinerary-header-row">
+                    <h2><i class="fa-solid fa-calendar-day"></i> Daily Timeline</h2>
+                    <div class="day-tabs-container" id="day-tabs">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+
+                <div class="timeline-empty-state" id="timeline-empty">
+                    <i class="fa-solid fa-route"></i>
+                    <p>Enter your destination on the top panel and generate your timeline.</p>
+                </div>
+
+                <div class="timeline-loading-state" id="timeline-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Formulating routes, optimizing budgets, and picking attractions...</p>
+                </div>
+
+                <div class="timeline-activities" id="timeline-activities" style="display: none;">
+                    <!-- Dynamically injected timeline items -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Live Map & Analytics -->
+        <div class="main-map-layout">
+            <!-- Interactive Map Wrapper -->
+            <div class="panel glass map-panel">
+                <div id="map"></div>
+            </div>
+
+            <!-- Budget Analytics & Advisory -->
+            <div class="analytics-row">
+                <!-- Budget Card -->
+                <div class="panel glass chart-panel">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Budget Breakdown</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="budgetPieChart"></canvas>
+                        <div id="budget-fallback-empty" class="chart-empty">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <p>Awaiting planning calculations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advisory Panel -->
+                <div class="panel glass advisory-panel">
+                    <h3><i class="fa-solid fa-circle-info"></i> Travel Advisory</h3>
+                    <div class="advisory-content" id="advisory-text">
+                        <div class="empty-advisory">
+                            <i class="fa-solid fa-plane-departure"></i>
+                            <p>Select your destination to fetch local weather advisory, transport hacks, and cultural guides.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 WanderPlan AI. Integrated with OpenStreetMap & Leaflet.js Engines.</p>
+    </footer>
+
+    <!-- Leaflet JS Map Engine -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

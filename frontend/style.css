@@ -1,0 +1,568 @@
+/* Reset and Base variables */
+:root {
+    --bg-dark: #090d16;
+    --bg-panel: rgba(17, 24, 39, 0.75);
+    --bg-border: rgba(255, 255, 255, 0.05);
+    --accent: #f97316; /* Sunlit orange */
+    --accent-glow: rgba(249, 115, 22, 0.35);
+    --accent-blue: #0ea5e9;
+    --accent-blue-glow: rgba(14, 165, 233, 0.3);
+    --accent-green: #10b981;
+    --text-main: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #4b5563;
+    --font-family: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-family);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.08) 0px, transparent 40%),
+        radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.08) 0px, transparent 40%);
+    background-attachment: fixed;
+}
+
+/* Header */
+.app-header {
+    background: rgba(9, 13, 22, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bg-border);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.brand-logo {
+    font-size: 1.6rem;
+    color: var(--accent);
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+    animation: rotateCompass 20s linear infinite;
+}
+
+@keyframes rotateCompass {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.brand h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.badge-ai {
+    background: rgba(249, 115, 22, 0.12);
+    color: var(--accent);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.active-badge {
+    font-size: 0.85rem;
+    color: var(--accent-blue);
+    background: rgba(14, 165, 233, 0.08);
+    border: 1px solid rgba(14, 165, 233, 0.2);
+    padding: 0.3rem 0.8rem;
+    border-radius: 30px;
+}
+
+/* Layout split grid */
+.app-layout {
+    max-width: 1500px;
+    width: 100%;
+    margin: 1.5rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.5rem;
+    flex-grow: 1;
+    height: calc(100vh - 120px);
+}
+
+.sidebar-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100%;
+    overflow: hidden;
+}
+
+.main-map-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Panels */
+.glass {
+    background: var(--bg-panel);
+    border: 1px solid var(--bg-border);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.panel {
+    padding: 1.5rem;
+}
+
+.panel h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.form-panel {
+    flex-shrink: 0;
+}
+
+.itinerary-panel {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.map-panel {
+    height: 60%;
+    position: relative;
+    overflow: hidden;
+    padding: 0; /* Map fills the entire container border-to-border */
+}
+
+/* Leaflet Map Target */
+#map {
+    height: 100%;
+    width: 100%;
+    border-radius: 16px;
+    z-index: 1;
+    background-color: #1a2230;
+}
+
+/* Override Leaflet styles to match dark theme */
+.leaflet-container {
+    background-color: #1a2230 !important;
+}
+
+.leaflet-bar {
+    border: 1px solid var(--bg-border) !important;
+    box-shadow: none !important;
+}
+
+.leaflet-bar a {
+    background-color: rgba(17, 24, 39, 0.9) !important;
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--bg-border) !important;
+}
+
+.leaflet-bar a:hover {
+    background-color: var(--accent) !important;
+    color: white !important;
+}
+
+/* Inputs and forms */
+.input-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+input[type="text"], input[type="number"], select {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--bg-border);
+    border-radius: 8px;
+    padding: 0.65rem 0.8rem;
+    color: var(--text-main);
+    font-family: var(--font-family);
+    font-size: 0.92rem;
+    transition: all 0.3s;
+}
+
+input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(249, 115, 22, 0.2);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1rem;
+}
+
+/* Slider */
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.slider-wrapper input[type="range"] {
+    flex-grow: 1;
+    accent-color: var(--accent);
+    height: 6px;
+    border-radius: 4px;
+}
+
+#days-val {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 48px;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-family);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.primary-btn:hover {
+    background: #ea580c;
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Itinerary Panel lists */
+.itinerary-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--bg-border);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.itinerary-header-row h2 {
+    margin-bottom: 0;
+}
+
+.day-tabs-container {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.day-tab {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--bg-border);
+    color: var(--text-secondary);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.day-tab:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.day-tab.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.timeline-activities {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+/* Timeline Empty & Loading states */
+.timeline-empty-state, .timeline-loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 2rem 0;
+}
+
+.timeline-empty-state i {
+    font-size: 2.2rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(249, 115, 22, 0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s ease-in-out infinite;
+    margin-bottom: 0.8rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Activity Card styling */
+.activity-card {
+    position: relative;
+    border-left: 2px solid rgba(249, 115, 22, 0.2);
+    padding-left: 1.5rem;
+    margin-left: 0.8rem;
+    padding-bottom: 1.5rem;
+}
+
+.activity-card:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0.5rem;
+}
+
+.activity-node {
+    position: absolute;
+    left: -7px;
+    top: 3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--bg-dark);
+    border: 2px solid var(--accent);
+}
+
+.activity-time {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.15rem;
+}
+
+.activity-body {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--bg-border);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: background 0.2s;
+}
+
+.activity-body:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.activity-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.activity-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.activity-cost {
+    font-size: 0.78rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.activity-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
+}
+
+.map-locate-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent-blue);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.map-locate-btn:hover {
+    color: #38bdf8;
+    text-decoration: underline;
+}
+
+/* Analytics area */
+.analytics-row {
+    height: 40%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.chart-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-wrapper {
+    position: relative;
+    flex-grow: 1;
+    height: 100%;
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chart-empty {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.chart-empty i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+#budgetPieChart {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Advisory */
+.advisory-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.advisory-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.empty-advisory {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.empty-advisory i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.adv-section {
+    margin-bottom: 1rem;
+}
+
+.adv-section:last-child {
+    margin-bottom: 0;
+}
+
+.adv-title {
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+}
+
+.adv-text {
+    color: var(--text-secondary);
+}
+
+/* Footer */
+.app-footer {
+    border-top: 1px solid var(--bg-border);
+    padding: 1rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+    }
+    .sidebar-layout, .main-map-layout {
+        height: auto;
+        overflow: visible;
+    }
+    .map-panel {
+        height: 350px;
+    }
+    .analytics-row {
+        height: auto;
+        grid-template-columns: 1fr;
+    }
+}
